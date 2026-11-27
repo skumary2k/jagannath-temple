@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jagannath Temple Canada</title>
+<meta name="description" content="Upcoming festivals and events at Shree Jagannath Temple Canada">
+<meta name="theme-color" content="#b5121b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jagannath Temple">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&family=Noto+Sans+Oriya:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: devotional, warm, festive but calm — a temple notice board, not an ad
+   IDEA: an Odia Panji (almanac) you carry in your pocket
+   PICTURE: the three deities on their ratna singhasana over a Pattachitra border; the next festival large beneath it
+   COLOUR/TYPE: temple red, marigold saffron, Jagannath indigo; Yatra One titles, Mukta body, Noto Sans Oriya
+   LAYOUT: red band header, tabs Upcoming / Calendar / Visit, hanging date numerals, bottom nav on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#120e18);--ink:light-dark(#1d1520,#f5ece0);--muted:light-dark(#6d5f66,#b9aab0);
+--card:light-dark(#ffffff,#1c1624);--line:light-dark(#efe3d3,#2e2537);
+--red:#b5121b;--red2:light-dark(#b5121b,#ff6b6f);--saf:#f29f05;--saf2:light-dark(#a86a00,#ffc24d);
+--indigo:light-dark(#2d2366,#a9a0ff);--band:#b5121b;--deep:#1d1530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.od{font-family:"Noto Sans Oriya",Mukta,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 0;position:relative}
+.hwrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.brand h1{font:400 clamp(26px,5vw,40px)/1.05 "Yatra One",Mukta,serif;margin:0;text-wrap:balance}
+.brand .od{opacity:.9;margin-top:6px;font-size:16px}
+.deities{width:clamp(170px,38vw,270px);height:auto;display:block}
+.logo{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid #f2b705;background:#fff;display:block;margin-bottom:10px}
+.hours{width:100%;border-collapse:collapse;margin-top:6px}.hours td{padding:6px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.links a{color:var(--red2);font-weight:600}
+.next{max-width:1000px;margin:18px auto 0;background:#fff;color:#1d1520;border-radius:16px 16px 0 0;padding:18px 20px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;cursor:pointer;border:0;width:100%;text-align:left}
+.next .big{font:400 52px/1 "Yatra One",serif;color:var(--red)}
+.next .lab{font-size:13px;color:#6d5f66;font-weight:600}
+.next .nm{font:400 24px/1.1 "Yatra One",serif;margin:2px 0}
+.next .cd{text-align:right;font-weight:700;color:#a86a00;white-space:nowrap}
+.next .cd b{display:block;font:400 34px/1 "Yatra One",serif;color:var(--red)}
+.border{height:14px;background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 L14 0 L28 14Z' fill='%23f29f05'/%3E%3Ccircle cx='14' cy='10' r='2.2' fill='%23b5121b'/%3E%3C/svg%3E") repeat-x bottom/28px 14px}
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,16px) 32px}
+nav.tabs{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;min-height:60px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600}
+nav.tabs a[aria-current=page]{color:var(--red2)}
+nav.tabs svg{width:24px;height:24px}
+@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;inset:auto;max-width:1000px;margin:0 auto;border:0;border-bottom:1px solid var(--line);background:var(--bg);grid-template-columns:repeat(3,max-content);gap:8px;padding:0 max(4vw,16px)}nav.tabs a{flex-direction:row;font-size:16px;gap:8px;padding:12px 14px;border-bottom:3px solid transparent}nav.tabs a[aria-current=page]{border-color:var(--red2)}}
+h2{font:400 28px/1.1 "Yatra One",serif;margin:8px 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 200px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:16px Mukta,sans-serif;min-height:44px}
+.month{font:400 20px/1.2 "Yatra One",serif;color:var(--saf2);margin:22px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.ev:hover{background:light-dark(#fff6e8,#1f1828)}
+.ev .d{text-align:center;line-height:1}
+.ev .d b{display:block;font:400 34px/1 "Yatra One",serif}
+.ev .d span{font-size:13px;color:var(--muted);font-weight:600}
+.ev .t{font-weight:700;font-size:17px;line-height:1.25}
+.ev .s{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 8px;margin-right:6px;white-space:nowrap}
+.c-jagannath{--c:var(--red2)}.c-festival{--c:var(--saf2)}.c-sankranti{--c:var(--indigo)}
+.tag{color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.ev .d b{color:var(--c)}
+.star{border:0;background:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.star[aria-pressed=true]{color:var(--saf)}
+.star svg{width:24px;height:24px}
+.empty{padding:28px 8px;color:var(--muted);text-align:center}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.calhead h3{font:400 22px/1.1 "Yatra One",serif;margin:0;text-align:center;flex:1}
+.nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{text-align:center;font-size:13px;color:var(--muted);font-weight:700;padding:4px 0}
+.day{aspect-ratio:1/1;min-height:44px;border:0;border-radius:10px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600;font-size:16px;position:relative}
+.day.out{visibility:hidden}
+.day.has{background:light-dark(#fff3df,#2a1f2e)}
+.day.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.day[aria-selected=true]{background:var(--red);color:#fff}
+.dots{display:flex;gap:3px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.day[aria-selected=true] .dots i{background:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin:12px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.calwrap{display:grid;gap:20px}
+@media(min-width:760px){.calwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font:400 22px/1.15 "Yatra One",serif;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.visit{display:grid;gap:16px}
+@media(min-width:760px){.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:14px;color:var(--muted)}
+.sheet{position:fixed;inset:0;background:rgb(20 10 20/.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:min(560px,100%);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:20px}}
+.panel h3{font:400 30px/1.1 "Yatra One",serif;margin:6px 0 2px;color:var(--c)}
+.panel .when{font-weight:700;font-size:17px;margin:10px 0 4px}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;white-space:nowrap}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:480px){.hwrap{grid-template-columns:1fr;justify-items:center;text-align:center}.brand{display:flex;flex-direction:column;align-items:center}.deities{width:min(300px,86vw)}.next{grid-template-columns:auto minmax(0,1fr)}.next .cd{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}.next .cd b{display:inline;font-size:26px}.ev{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.ev .d b{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <img class="logo" id="logo" src="logo.png" alt="Shree Jagannath Temple Canada logo" hidden>
+      <h1>Shree Jagannath Temple Canada</h1>
+      <div class="od">ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର, କାନାଡା</div>
+    </div>
+    <svg class="deities" viewBox="0 -16 260 178" role="img" aria-label="Lord Balabhadra, Devi Subhadra and Lord Jagannath"><path d="M10 150 L10 62 Q130 -14 250 62 L250 150 Z" fill="#8e0d14"/><path d="M10 150 L10 62 Q130 -14 250 62 L250 150" fill="none" stroke="#f2b705" stroke-width="2"/><path d="M18 150 L18 66 Q130 -4 242 66 L242 150" fill="none" stroke="#f2b705" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><g transform="translate(52 75) scale(1)"><circle cx="-20" cy="-69" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><circle cx="-15" cy="-76" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><circle cx="-8" cy="-80" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><circle cx="0" cy="-82" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><circle cx="8" cy="-80" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><circle cx="15" cy="-76" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><circle cx="20" cy="-69" r="5.5" fill="#2f6b4a" stroke="#123824" stroke-width="1.2"/><path d="M-30 -38 L-34 -62 Q-20 -57 -14 -70 Q0 -60 14 -70 Q20 -57 34 -62 L30 -38 Z" fill="#f2b705" stroke="#6b0a10" stroke-width="1.5"/><circle cx="0" cy="-50" r="4.5" fill="#c8102e"/><circle cx="-18" cy="-47" r="2.5" fill="#fff"/><circle cx="18" cy="-47" r="2.5" fill="#fff"/><path d="M-30 40 L30 40 L38 72 L-38 72 Z" fill="#c8102e" stroke="#6b0a10" stroke-width="1.5"/><rect x="-35" y="53" width="70" height="6" fill="#f2b705"/><rect x="-47" y="12" width="18" height="11" rx="5.5" fill="#f7f3ea" stroke="#3a2a20" stroke-width="1.5"/><rect x="29" y="12" width="18" height="11" rx="5.5" fill="#f7f3ea" stroke="#3a2a20" stroke-width="1.5"/><path d="M-30 -36 Q-30 -40 -26 -40 L26 -40 Q30 -40 30 -36 L30 28 Q30 40 18 40 L-18 40 Q-30 40 -30 28 Z" fill="#f7f3ea" stroke="#3a2a20" stroke-width="1.5"/><path d="M-25 -10 Q-13 -21 -1 -10 Q-13 0 -25 -10 Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="-13" cy="-10" r="4" fill="#111"/><path d="M1 -10 Q13 -21 25 -10 Q13 0 1 -10 Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="13" cy="-10" r="4" fill="#111"/><ellipse cx="0" cy="-30" rx="3" ry="6" fill="#c8102e"/><path d="M-16 12 Q0 30 16 12 Q0 19 -16 12 Z" fill="#c8102e"/></g><g transform="translate(130 91) scale(0.78)"><path d="M-30 -38 L-34 -62 Q-20 -57 -14 -70 Q0 -60 14 -70 Q20 -57 34 -62 L30 -38 Z" fill="#f2b705" stroke="#6b0a10" stroke-width="1.5"/><circle cx="0" cy="-50" r="4.5" fill="#c8102e"/><circle cx="-18" cy="-47" r="2.5" fill="#fff"/><circle cx="18" cy="-47" r="2.5" fill="#fff"/><path d="M-30 40 L30 40 L38 72 L-38 72 Z" fill="#c8102e" stroke="#6b0a10" stroke-width="1.5"/><rect x="-35" y="53" width="70" height="6" fill="#f2b705"/><path d="M-30 -36 Q-30 -40 -26 -40 L26 -40 Q30 -40 30 -36 L30 28 Q30 40 18 40 L-18 40 Q-30 40 -30 28 Z" fill="#f6c22c" stroke="#6b4a00" stroke-width="1.5"/><path d="M-25 -10 Q-13 -21 -1 -10 Q-13 0 -25 -10 Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="-13" cy="-10" r="4" fill="#111"/><path d="M1 -10 Q13 -21 25 -10 Q13 0 1 -10 Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="13" cy="-10" r="4" fill="#111"/><ellipse cx="0" cy="-30" rx="3" ry="6" fill="#c8102e"/><path d="M-16 12 Q0 30 16 12 Q0 19 -16 12 Z" fill="#c8102e"/></g><g transform="translate(208 75) scale(1)"><path d="M-30 -38 L-34 -62 Q-20 -57 -14 -70 Q0 -60 14 -70 Q20 -57 34 -62 L30 -38 Z" fill="#f2b705" stroke="#6b0a10" stroke-width="1.5"/><circle cx="0" cy="-50" r="4.5" fill="#c8102e"/><circle cx="-18" cy="-47" r="2.5" fill="#fff"/><circle cx="18" cy="-47" r="2.5" fill="#fff"/><path d="M-30 40 L30 40 L38 72 L-38 72 Z" fill="#c8102e" stroke="#6b0a10" stroke-width="1.5"/><rect x="-35" y="53" width="70" height="6" fill="#f2b705"/><rect x="-47" y="12" width="18" height="11" rx="5.5" fill="#141016" stroke="#000" stroke-width="1.5"/><rect x="29" y="12" width="18" height="11" rx="5.5" fill="#141016" stroke="#000" stroke-width="1.5"/><path d="M-30 -36 Q-30 -40 -26 -40 L26 -40 Q30 -40 30 -36 L30 28 Q30 40 18 40 L-18 40 Q-30 40 -30 28 Z" fill="#141016" stroke="#000" stroke-width="1.5"/><circle cx="-13" cy="-10" r="11" fill="#fff" stroke="#c8102e" stroke-width="3"/><circle cx="-13" cy="-10" r="5" fill="#111"/><circle cx="13" cy="-10" r="11" fill="#fff" stroke="#c8102e" stroke-width="3"/><circle cx="13" cy="-10" r="5" fill="#111"/><path d="M-6 -38 Q0 -22 6 -38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-27" r="2.5" fill="#c8102e"/><path d="M-16 12 Q0 30 16 12 Q0 19 -16 12 Z" fill="#c8102e"/></g><rect x="4" y="146" width="252" height="12" rx="3" fill="#f2b705"/><rect x="4" y="152" width="252" height="2" fill="#6b0a10" opacity=".5"/></svg>
+  </div>
+  <button class="next" id="next" type="button" aria-label="Next festival"></button>
+</header>
+<div class="border" aria-hidden="true"></div>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#upcoming" data-v="upcoming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Upcoming</a>
+  <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+  <a href="#visit" data-v="visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Visit</a>
+</nav>
+
+<main>
+  <section id="v-upcoming">
+    <h2>Upcoming festivals</h2>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search festivals" aria-label="Search festivals">
+    </div>
+    <div class="tools" id="filters" role="group" aria-label="Filter">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="jagannath" aria-pressed="false">Jagannath yatras</button>
+      <button class="chip" data-f="festival" aria-pressed="false">Festivals</button>
+      <button class="chip" data-f="sankranti" aria-pressed="false">Sankranti</button>
+      <button class="chip" data-f="saved" aria-pressed="false">★ Saved</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="v-calendar" hidden>
+    <h2>Festival calendar</h2>
+    <div class="calwrap">
+      <div class="cal">
+        <div class="calhead">
+          <button class="nb" id="prev" aria-label="Previous month">‹</button>
+          <h3 id="mlabel"></h3>
+          <button class="nb" id="nextm" aria-label="Next month">›</button>
+        </div>
+        <div class="grid" id="grid" role="grid"></div>
+        <div class="legend">
+          <span class="c-jagannath"><i></i>Jagannath yatras</span>
+          <span class="c-festival"><i></i>Festivals</span>
+          <span class="c-sankranti"><i></i>Sankranti</span>
+        </div>
+        <div class="row"><button class="btn alt" id="todayb">Today</button></div>
+      </div>
+      <div>
+        <div class="month" id="daylabel" style="margin-top:0"></div>
+        <div id="daylist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-visit" hidden>
+    <h2>Visit the temple</h2>
+    <div class="visit">
+      <div class="card">
+        <h3>Address</h3>
+        <p style="margin:0">Shree Jagannath Temple Canada<br>2103 Codlin Crescent<br>Etobicoke, ON M9W 5K7</p>
+        <div class="row">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Shree+Jagannath+Temple+Canada+2103+Codlin+Crescent+Etobicoke+ON" target="_blank" rel="noopener">Directions</a>
+          <button class="btn alt" id="copyaddr">Copy address</button>
+        </div>
+        <p class="links" style="margin:14px 0 0">Phone: <a href="tel:+14166755577">(416) 675-5577</a><br>Email: <a href="mailto:info@jagannathtemple.ca">info@jagannathtemple.ca</a></p>
+        <div class="row">
+          <button class="btn alt" id="copyphone">Copy phone</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Darshan &amp; aarti</h3>
+        <p style="margin:0">Darshan open daily, 9:00 AM – 9:00 PM</p>
+        <table class="hours">
+          <tr><td>Mangala Aarti</td><td>6:30 AM</td></tr>
+          <tr><td>Madhyana Aarti</td><td>1:00 PM</td></tr>
+          <tr><td>Sandhya Aarti</td><td>6:30 PM</td></tr>
+          <tr><td>Shayana Aarti</td><td>9:00 PM</td></tr>
+        </table>
+        <p class="note">Festival-day programme timings are announced by the temple.</p>
+      </div>
+      <div class="card">
+        <h3>About the temple</h3>
+        <p style="margin:0">Established in 2008, the temple houses the largest wooden deities of Lord Jagannath, Balabhadra and Subhadra in America, crafted from sacred wood remnants of the Jagannath Temple in Puri. Its annual Rath Yatra is a procession of about 5 km.</p>
+        <p class="links" style="margin:12px 0 0"><a href="https://jagannathtemple.ca/" target="_blank" rel="noopener">jagannathtemple.ca</a> · <a href="https://www.facebook.com/JagannathTempleTrustCanada/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.canadahelps.org/en/charities/shree-jagannath-temple-canada/" target="_blank" rel="noopener">Donate</a></p>
+        <p class="note">Registered charity no. 832288468 RR 0001</p>
+      </div>
+      <div class="card">
+        <h3>Install the app</h3>
+        <p style="margin:0">Keep the festival calendar on your home screen. It works offline once installed.</p>
+        <div class="row"><button class="btn" id="install" hidden>Install app</button></div>
+        <p class="note" id="installhelp">On iPhone: tap Share, then “Add to Home Screen”. On Android: open the browser menu and choose “Install app”.</p>
+      </div>
+      <div class="card">
+        <h3>About these dates</h3>
+        <p class="note" style="margin:0">Festival dates follow the Odia Panji as observed in Odisha. Observance in Canada can shift by a day because of the time difference, so please check with the temple before travelling for an event.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
+  <div class="panel" id="panel"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const CAT = {jagannath:'Jagannath yatra', festival:'Festival', sankranti:'Sankranti'};
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const daysBetween = (a, b) => Math.round((b - a) / 86400000);
+const store = {
+  get(k, f){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch(e){ return f; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+
+
+let events = [];
+const state = {
+  filter: store.get('sjtc-filter', 'all'),
+  q: '',
+  saved: new Set(store.get('sjtc-saved', [])),
+  month: null,
+  sel: null
+};
+
+const endOf = e => parse(e.end || e.start);
+const fmtRange = e => {
+  const a = parse(e.start), b = endOf(e);
+  const one = d => `${WD[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}, ${d.getFullYear()}`;
+  if (!e.end) return one(a);
+  return `${WD[a.getDay()]}, ${MONTHS[a.getMonth()].slice(0,3)} ${a.getDate()} – ${one(b)}`;
+};
+const upcoming = () => events.filter(e => endOf(e) >= today()).sort((a,b) => parse(a.start) - parse(b.start));
+const onDay = d => events.filter(e => parse(e.start) <= d && endOf(e) >= d);
+
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); };
+const copy = async (txt, msg) => { try { await navigator.clipboard.writeText(txt); toast(msg); } catch(e){ toast('Copy not available here'); } };
+
+const starSvg = on => `<svg viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+
+const row = e => {
+  const d = parse(e.start), on = state.saved.has(e.id);
+  return `<div class="ev c-${esc(e.cat)}" data-id="${esc(e.id)}" role="button" tabindex="0">
+    <div class="d"><b>${d.getDate()}</b><span>${WD[d.getDay()]}</span></div>
+    <div><div class="t">${esc(e.name)}</div>
+      <div class="s"><span class="od">${esc(e.odia)}</span></div>
+      <div class="s"><span class="tag">${esc(CAT[e.cat] || e.cat)}</span>${e.end ? esc(fmtRange(e)) : ''}</div></div>
+    <button class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'} ${esc(e.name)}">${starSvg(on)}</button>
+  </div>`;
+};
+
+function renderNext(){
+  const n = upcoming()[0], el = $('#next');
+  if (!n) { el.innerHTML = '<div class="nm">No upcoming festivals listed</div>'; return; }
+  const d = parse(n.start), left = daysBetween(today(), d);
+  const cd = left <= 0 ? '<b>Today</b>' : `<b>${left}</b> day${left === 1 ? '' : 's'} to go`;
+  el.dataset.id = n.id;
+  el.className = `next c-${n.cat}`;
+  el.innerHTML = `<div class="big">${d.getDate()}</div>
+    <div><div class="lab">Next festival · ${MONTHS[d.getMonth()]} ${d.getFullYear()}</div>
+    <div class="nm">${esc(n.name)}</div><div class="od" style="color:#6d5f66">${esc(n.odia)}</div></div>
+    <div class="cd">${cd}</div>`;
+}
+
+function renderList(){
+  const q = state.q.trim().toLowerCase();
+  let list = upcoming();
+  if (state.filter === 'saved') list = list.filter(e => state.saved.has(e.id));
+  else if (state.filter !== 'all') list = list.filter(e => e.cat === state.filter);
+  if (q) list = list.filter(e => (e.name + ' ' + e.odia + ' ' + e.desc).toLowerCase().includes(q));
+  document.querySelectorAll('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.f === state.filter));
+  if (!list.length) {
+    $('#list').innerHTML = `<div class="empty">${state.filter === 'saved' ? 'Tap the ☆ on any festival to save it here.' : 'No festivals match.'}</div>`;
+    return;
+  }
+  let html = '', last = '';
+  for (const e of list) {
+    const d = parse(e.start), m = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    if (m !== last) { html += `<div class="month">${m}</div>`; last = m; }
+    html += row(e);
+  }
+  $('#list').innerHTML = html;
+}
+
+function renderCal(){
+  const m = state.month, y = m.getFullYear(), mo = m.getMonth();
+  $('#mlabel').textContent = `${MONTHS[mo]} ${y}`;
+  const first = new Date(y, mo, 1).getDay(), n = new Date(y, mo+1, 0).getDate();
+  const t = key(today()), sel = state.sel && key(state.sel);
+  let html = WD.map(w => `<div class="wd">${w[0]}</div>`).join('');
+  for (let i = 0; i < first; i++) html += '<div class="day out"></div>';
+  for (let d = 1; d <= n; d++) {
+    const dt = new Date(y, mo, d), k = key(dt), evs = onDay(dt);
+    const dots = evs.slice(0,3).map(e => `<i class="c-${esc(e.cat)}"></i>`).join('');
+    html += `<button class="day${evs.length ? ' has' : ''}${k === t ? ' today' : ''}" data-day="${k}" aria-selected="${k === sel}" aria-label="${MONTHS[mo]} ${d}${evs.length ? ', ' + evs.length + ' event' + (evs.length > 1 ? 's' : '') : ''}">${d}<span class="dots">${dots}</span></button>`;
+  }
+  $('#grid').innerHTML = html;
+  renderDay();
+}
+
+function renderDay(){
+  const m = state.month;
+  if (state.sel) {
+    const evs = onDay(state.sel);
+    $('#daylabel').textContent = `${WD[state.sel.getDay()]}, ${MONTHS[state.sel.getMonth()]} ${state.sel.getDate()}`;
+    $('#daylist').innerHTML = evs.length ? evs.map(row).join('') : '<div class="empty">No festival on this day.</div>';
+  } else {
+    const evs = events.filter(e => { const a = parse(e.start), b = endOf(e);
+      return a <= new Date(m.getFullYear(), m.getMonth()+1, 0) && b >= new Date(m.getFullYear(), m.getMonth(), 1); })
+      .sort((a,b) => parse(a.start) - parse(b.start));
+    $('#daylabel').textContent = `This month`;
+    $('#daylist').innerHTML = evs.length ? evs.map(row).join('') : '<div class="empty">No festivals this month.</div>';
+  }
+}
+
+function openSheet(id){
+  const e = events.find(x => x.id === id); if (!e) return;
+  const on = state.saved.has(e.id), left = daysBetween(today(), parse(e.start));
+  const when = left > 1 ? `In ${left} days` : left === 1 ? 'Tomorrow' : left === 0 ? 'Today' : (endOf(e) >= today() ? 'Happening now' : 'Past');
+  $('#panel').className = `panel c-${e.cat}`;
+  $('#panel').innerHTML = `<button class="x" id="close" aria-label="Close">×</button>
+    <span class="tag">${esc(CAT[e.cat] || e.cat)}</span>
+    <h3 id="stitle">${esc(e.name)}</h3>
+    <div class="od" style="font-size:18px">${esc(e.odia)}</div>
+    <div class="when">${esc(fmtRange(e))}</div>
+    <div class="note">${when} · Timings to be announced</div>
+    <p>${esc(e.desc)}</p>
+    <div class="row">
+      <button class="btn" id="ics">Add to calendar</button>
+      <button class="btn alt" id="share">Share</button>
+      <button class="btn alt" id="save" aria-pressed="${on}">${on ? '★ Saved' : '☆ Save'}</button>
+    </div>`;
+  $('#sheet').classList.add('open');
+  $('#close').focus();
+  $('#close').onclick = closeSheet;
+  $('#save').onclick = () => { toggleSave(e.id); openSheet(e.id); };
+  $('#ics').onclick = () => addToCal(e);
+  $('#share').onclick = () => shareEv(e);
+}
+const closeSheet = () => $('#sheet').classList.remove('open');
+
+function toggleSave(id){
+  state.saved.has(id) ? state.saved.delete(id) : state.saved.add(id);
+  store.set('sjtc-saved', [...state.saved]);
+  renderList(); renderDay();
+}
+
+const ADDR = 'Shree Jagannath Temple Canada, 2103 Codlin Crescent, Etobicoke, ON M9W 5K7';
+function addToCal(e){
+  const ymd = d => key(d).replace(/-/g, '');
+  const end = endOf(e); end.setDate(end.getDate() + 1);
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SJTC//Festivals//EN','BEGIN:VEVENT',
+    `UID:${e.id}@jagannathtemple.ca`, `DTSTAMP:${ymd(new Date())}T000000Z`,
+    `DTSTART;VALUE=DATE:${ymd(parse(e.start))}`, `DTEND;VALUE=DATE:${ymd(end)}`,
+    `SUMMARY:${e.name} – Shree Jagannath Temple`, `LOCATION:${ADDR.replace(/,/g,'\\,')}`,
+    `DESCRIPTION:${e.desc.replace(/,/g,'\\,')}`, 'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  try {
+    const url = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+    const a = document.createElement('a'); a.href = url; a.download = `${e.id}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Calendar file downloaded');
+  } catch(err) { copy(`${e.name}\n${fmtRange(e)}\n${ADDR}`, 'Details copied'); }
+}
+async function shareEv(e){
+  const text = `${e.name} (${e.odia}) – ${fmtRange(e)} at Shree Jagannath Temple Canada, ${ADDR.split(', ').slice(1).join(', ')}`;
+  try { if (navigator.share) { await navigator.share({title: e.name, text, url: location.href.split('#')[0]}); return; } } catch(err) { if (err.name === 'AbortError') return; }
+  copy(text, 'Copied to share');
+}
+
+// routing
+const VIEWS = ['upcoming','calendar','visit'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'upcoming';
+  VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
+  document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', () => { route(); window.scrollTo({top: 0}); });
+
+// events
+document.addEventListener('click', ev => {
+  const s = ev.target.closest('[data-star]');
+  if (s) { ev.stopPropagation(); toggleSave(s.dataset.star); return; }
+  const r = ev.target.closest('.ev[data-id], .next[data-id]');
+  if (r) { openSheet(r.dataset.id); return; }
+  const d = ev.target.closest('[data-day]');
+  if (d) { const k = d.dataset.day; state.sel = state.sel && key(state.sel) === k ? null : parse(k); renderCal(); return; }
+  const f = ev.target.closest('#filters .chip');
+  if (f) { state.filter = f.dataset.f; store.set('sjtc-filter', state.filter); renderList(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') closeSheet();
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.ev[data-id]')) { ev.preventDefault(); openSheet(ev.target.dataset.id); }
+  if (!$('#v-calendar').hidden && !$('#sheet').classList.contains('open') && ev.target.tagName !== 'INPUT') {
+    if (ev.key === 'ArrowLeft') $('#prev').click();
+    if (ev.key === 'ArrowRight') $('#nextm').click();
+  }
+});
+$('#sheet').addEventListener('click', ev => { if (ev.target.id === 'sheet') closeSheet(); });
+$('#q').addEventListener('input', ev => { state.q = ev.target.value; renderList(); });
+$('#prev').onclick = () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth()-1, 1); state.sel = null; renderCal(); };
+$('#nextm').onclick = () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth()+1, 1); state.sel = null; renderCal(); };
+$('#todayb').onclick = () => { const t = today(); state.month = new Date(t.getFullYear(), t.getMonth(), 1); state.sel = t; renderCal(); };
+$('#copyaddr').onclick = () => copy(ADDR, 'Address copied');
+$('#copyphone').onclick = () => copy('(416) 675-5577', 'Phone copied');
+// temple logo: shown above the name when logo.png is present
+{ const lg = $('#logo'); const show = () => { lg.hidden = false; };
+  if (lg.complete && lg.naturalWidth) show(); else lg.addEventListener('load', show); }
+
+// install prompt
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
+$('#install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').hidden = true; };
+if (matchMedia('(display-mode: standalone)').matches) $('#installhelp').textContent = 'Installed — you’re using the app.';
+
+// service worker (only where the host allows it)
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e){} });
+}
+
+// boot
+route();
+const t0 = today(); state.month = new Date(t0.getFullYear(), t0.getMonth(), 1);
+fetch('events.json').then(r => r.json()).then(data => {
+  events = Array.isArray(data) ? data.filter(e => e && e.id && e.name && /^\d{4}-\d{2}-\d{2}$/.test(e.start)) : [];
+}).catch(() => { $('#list').innerHTML = '<div class="empty">Couldn’t load festivals. Check your connection and try again.</div>'; })
+  .finally(() => { renderNext(); renderList(); renderCal(); });
+}
+</script>
+</body>
+</html>
