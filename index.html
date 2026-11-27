@@ -108,6 +108,16 @@ h2{font:400 28px/1.1 "Yatra One",serif;margin:8px 0 14px}
 .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;white-space:nowrap}
 .toast.show{opacity:1}
+.ib{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgb(20 10 20/.28);padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;transform:translateY(24px);opacity:0;transition:transform .3s,opacity .3s}
+.ib.show{transform:none;opacity:1}
+.ib img{width:52px;height:52px;border-radius:12px}
+.ib .ttl{font-weight:700;font-size:17px;line-height:1.2}
+.ib .msg{font-size:15px;color:var(--muted);margin-top:2px}
+.ib .msg b{color:var(--ink)}
+.ib .msg svg{width:18px;height:18px;vertical-align:-3px;color:#0a84ff}
+.ib .acts{grid-column:1/-1;display:flex;gap:8px}.ib .acts .btn{flex:1}
+@media(min-width:900px){.ib{left:auto;right:24px;bottom:24px;width:400px}}
+@media(prefers-reduced-motion:reduce){.ib{transition:none}}
 [hidden]{display:none!important}
 @media(max-width:480px){.hwrap{grid-template-columns:1fr;justify-items:center;text-align:center}.brand{display:flex;flex-direction:column;align-items:center}.deities{width:min(300px,86vw)}.next{grid-template-columns:auto minmax(0,1fr)}.next .cd{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}.next .cd b{display:inline;font-size:26px}.ev{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.ev .d b{font-size:28px}}
 </style>
@@ -220,6 +230,11 @@ h2{font:400 28px/1.1 "Yatra One",serif;margin:8px 0 14px}
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
   <div class="panel" id="panel"></div>
+</div>
+<div class="ib" id="ib" role="dialog" aria-labelledby="ibt" hidden>
+  <img src="icon-192.png" alt="">
+  <div><div class="ttl" id="ibt">Install the temple app</div><div class="msg" id="ibmsg"></div></div>
+  <div class="acts"><button class="btn" id="ibgo">Install</button><button class="btn alt" id="ibno">Not now</button></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -434,11 +449,49 @@ $('#copyphone').onclick = () => copy('(416) 675-5577', 'Phone copied');
 { const lg = $('#logo'); const show = () => { lg.hidden = false; };
   if (lg.complete && lg.naturalWidth) show(); else lg.addEventListener('load', show); }
 
-// install prompt
+// install prompt: native button where the browser allows it, guided steps elsewhere
+const ua = navigator.userAgent;
+const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|Twitter|LinkedInApp/i.test(ua);
+const shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
+const ib = $('#ib'), ibgo = $('#ibgo'), ibmsg = $('#ibmsg');
 let deferred = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
-$('#install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').hidden = true; };
-if (matchMedia('(display-mode: standalone)').matches) $('#installhelp').textContent = 'Installed — you’re using the app.';
+const snoozed = () => Date.now() - store.get('sjtc-ib', 0) < 7 * 864e5;
+function showIB(mode, force){
+  if (isStandalone || (!force && snoozed())) return;
+  ib.dataset.mode = mode;
+  ibgo.hidden = false;
+  if (mode === 'native') { ibmsg.textContent = 'Festival calendar on your home screen. Works offline.'; ibgo.textContent = 'Install'; }
+  else if (mode === 'ios') { ibmsg.innerHTML = `Tap ${shareIcon} <b>Share</b> in Safari, then <b>Add to Home Screen</b>.`; ibgo.hidden = true; }
+  else if (mode === 'inapp') { ibmsg.innerHTML = 'Open this page in <b>Chrome</b> or <b>Safari</b> to install: tap <b>⋯</b> and choose <b>Open in browser</b>.'; ibgo.textContent = 'Copy link'; }
+  else { ibmsg.innerHTML = 'Tap the browser menu <b>⋮</b>, then <b>Install app</b> or <b>Add to Home screen</b>.'; ibgo.hidden = true; }
+  ib.hidden = false; requestAnimationFrame(() => ib.classList.add('show'));
+}
+const hideIB = () => { ib.classList.remove('show'); setTimeout(() => ib.hidden = true, 300); };
+async function nativeInstall(){
+  if (!deferred) return;
+  deferred.prompt();
+  const r = await deferred.userChoice;
+  deferred = null; $('#install').hidden = true; hideIB();
+  if (r.outcome === 'accepted') toast('Installing the app');
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; showIB('native'); });
+addEventListener('appinstalled', () => { deferred = null; hideIB(); $('#install').hidden = true; toast('App installed. Jai Jagannath!'); });
+ibgo.onclick = () => ib.dataset.mode === 'inapp' ? copy(location.href.split('#')[0], 'Link copied. Paste it in your browser') : nativeInstall();
+$('#ibno').onclick = () => { store.set('sjtc-ib', Date.now()); hideIB(); };
+$('#install').onclick = nativeInstall;
+if (isStandalone) $('#installhelp').textContent = 'Installed. You’re using the app.';
+else {
+  // Visit tab button works on every phone: native prompt, or the guided card
+  $('#install').hidden = false;
+  $('#install').onclick = () => deferred ? nativeInstall() : showIB(inApp ? 'inapp' : isIOS ? 'ios' : 'manual', true);
+  // If the browser never offers a native prompt, show the right steps
+  setTimeout(() => {
+    if (deferred || !ib.hidden) return;
+    if (inApp) showIB('inapp'); else if (isIOS) showIB('ios'); else if (/Android/i.test(ua)) showIB('manual');
+  }, 2500);
+}
 
 // service worker (only where the host allows it)
 if ('serviceWorker' in navigator) {

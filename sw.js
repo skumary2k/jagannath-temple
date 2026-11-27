@@ -1,5 +1,5 @@
 // Service worker: app shell cached for offline use, events.json fetched fresh when online.
-const CACHE = 'sjtc-v3';
+const CACHE = 'sjtc-v4';
 const SHELL = ['./', './index.html', './events.json', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './logo.png'];
 
 self.addEventListener('install', e => {
